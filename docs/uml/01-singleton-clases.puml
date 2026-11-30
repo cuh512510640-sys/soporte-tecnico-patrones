@@ -1,0 +1,50 @@
+@startuml
+title Patrón Singleton: ConfiguracionSistema y BitacoraEventos
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+class ConfiguracionSistema as "ConfiguracionSistema" {
+  - {static} instancia : ConfiguracionSistema  «volatile»
+  - {static} vecesCreada : AtomicInteger
+  - nombreCentro : String
+  - correoSoporte : String
+  - prefijoFolio : String
+  - horasLimite : Map<Prioridad, Integer>
+  --
+  - ConfiguracionSistema()
+  + {static} obtenerInstancia() : ConfiguracionSistema
+  + {static} obtenerVecesCreada() : int
+  + obtenerHorasLimite(prioridad : Prioridad) : int
+  + establecerHorasLimite(prioridad : Prioridad, horas : int)
+}
+class BitacoraEventos as "BitacoraEventos" {
+  - registros : List<String>
+  --
+  - BitacoraEventos()
+  + {static} obtenerInstancia() : BitacoraEventos
+  + registrar(modulo : String, mensaje : String)
+  + obtenerRegistros() : List<String>
+  + contarRegistros() : int
+  + limpiar()
+}
+class Contenedor as "BitacoraEventos.Contenedor" {
+  - {static} INSTANCIA : BitacoraEventos
+}
+enum Prioridad as "Prioridad" {
+  BAJA
+  MEDIA
+  ALTA
+  CRITICA
+}
+class ConstructorSolicitud as "ConstructorSolicitud" {
+}
+abstract class Notificador as "Notificador" {
+}
+ConfiguracionSistema -->  ConfiguracionSistema : única instancia
+BitacoraEventos *--  Contenedor : crea la instancia
+ConfiguracionSistema ..>  Prioridad : usa
+ConstructorSolicitud ..>  ConfiguracionSistema : prefijo de folio
+Notificador ..>  ConfiguracionSistema : horas límite
+Notificador ..>  BitacoraEventos : registrar()
+ConstructorSolicitud ..>  BitacoraEventos : registrar()
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title Patrón Factory Method: notificaciones por canal
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+abstract class Notificador as "Notificador" {
+  # {abstract} crearCanal() : CanalNotificacion   «método fábrica»
+  + notificarCambioEstado(solicitud : SolicitudSoporte) : String
+  + obtenerNombreCanal() : String
+}
+class NotificadorCorreo as "NotificadorCorreo" {
+  # crearCanal() : CanalNotificacion
+}
+class NotificadorSms as "NotificadorSms" {
+  # crearCanal() : CanalNotificacion
+}
+class NotificadorAplicacion as "NotificadorAplicacion" {
+  # crearCanal() : CanalNotificacion
+}
+interface CanalNotificacion as "CanalNotificacion" {
+  + obtenerNombre() : String
+  + enviar(destinatario, asunto, mensaje : String) : String
+}
+class CanalCorreo as "CanalCorreo" {
+}
+class CanalSms as "CanalSms" {
+  - {static} LIMITE_CARACTERES : int = 160
+}
+class CanalAplicacion as "CanalAplicacion" {
+}
+class SolicitudSoporte as "SolicitudSoporte" {
+}
+Notificador <|-- NotificadorCorreo
+Notificador <|-- NotificadorSms
+Notificador <|-- NotificadorAplicacion
+CanalNotificacion <|.. CanalCorreo
+CanalNotificacion <|.. CanalSms
+CanalNotificacion <|.. CanalAplicacion
+Notificador -->  CanalNotificacion : usa
+NotificadorCorreo ..>  CanalCorreo : «crea»
+NotificadorSms ..>  CanalSms : «crea»
+NotificadorAplicacion ..>  CanalAplicacion : «crea»
+Notificador ..>  SolicitudSoporte : notifica
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+title Secuencia del caso de uso integrado (los 5 patrones)
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+autonumber
+participant "CasoUsoIntegrado" as C
+participant "ConfiguracionSistema" as CFG
+participant "BitacoraEventos" as BIT
+participant "DirectorSolicitudes" as DIR
+participant "ConstructorSolicitud" as CON
+participant "FabricaLinux" as FAB
+participant "TecnicoSoporte" as TEC
+participant "RegistroPlantillas" as REG
+participant "NotificadorCorreo" as NOT
+participant "CanalCorreo" as CAN
+C -> CFG : obtenerInstancia()
+CFG --> C : instancia única
+C -> BIT : obtenerInstancia() / limpiar()
+C -> DIR : construirMantenimientoPreventivo(...)
+DIR -> CON : reiniciar() ... construir()
+CON -> CFG : getPrefijoFolio()
+CON -> BIT : registrar("Constructor", "Solicitud creada")
+DIR --> C : SolicitudSoporte
+C -> FAB : «crea» elegirFabrica(LINUX)
+C -> TEC : «crea» TecnicoSoporte(nombre, fabrica)
+TEC -> FAB : crearDiagnostico() / crearAccesoRemoto() / crearMantenimiento()
+C -> TEC : atenderEquipo("LNX-001")
+C -> REG : crear("preventivo-mensual")
+REG -> REG : plantilla.clonar()
+C -> NOT : notificarCambioEstado(solicitud)
+NOT -> NOT : crearCanal()  «método fábrica»
+NOT -> CAN : «crea» new CanalCorreo()
+NOT -> CAN : enviar(destinatario, asunto, mensaje)
+NOT -> BIT : registrar("Notificador", "Aviso enviado")
+@enduml

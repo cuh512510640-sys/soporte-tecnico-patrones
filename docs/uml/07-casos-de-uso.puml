@@ -1,0 +1,30 @@
+@startuml
+title Casos de uso del sistema de soporte técnico
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+actor "Solicitante" as Solicitante
+actor "Técnico de soporte" as Tecnico
+actor "Jefatura de laboratorios" as Jefatura
+rectangle "Sistema de gestión de soporte técnico" {
+  usecase "Registrar solicitud\n(Builder)" as UC1
+  usecase "Validar datos de la solicitud\n(Builder)" as UC1a
+  usecase "Actualizar estado de la solicitud" as UC2
+  usecase "Recibir aviso por su canal preferido\n(Factory Method)" as UC3
+  usecase "Atender equipo con herramientas\ndel sistema operativo (Abstract Factory)" as UC4
+  usecase "Generar lista de mantenimiento\n(Prototype)" as UC5
+  usecase "Consultar y ajustar configuración\n(Singleton)" as UC6
+  usecase "Consultar bitácora de eventos\n(Singleton)" as UC7
+}
+Solicitante --> UC1
+Jefatura --> UC1
+Solicitante --> UC3
+Tecnico --> UC2
+Tecnico --> UC4
+Tecnico --> UC5
+Jefatura --> UC5
+Jefatura --> UC6
+Jefatura --> UC7
+UC1 .> UC1a : <<include>>
+UC2 .> UC3 : <<include>>
+@enduml

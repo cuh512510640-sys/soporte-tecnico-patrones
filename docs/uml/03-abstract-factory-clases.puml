@@ -1,0 +1,64 @@
+@startuml
+title Patrón Abstract Factory: herramientas de soporte por sistema operativo
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+interface FabricaHerramientasSoporte as "FabricaHerramientasSoporte" {
+  + crearDiagnostico() : Diagnostico
+  + crearAccesoRemoto() : AccesoRemoto
+  + crearMantenimiento() : Mantenimiento
+}
+class FabricaWindows as "FabricaWindows" {
+}
+class FabricaLinux as "FabricaLinux" {
+}
+class TecnicoSoporte as "TecnicoSoporte" {
+  - nombre : String
+  --
+  + atenderEquipo(equipo : String) : List<String>
+}
+interface Diagnostico as "Diagnostico" {
+  + obtenerSistema() : SistemaOperativo
+  + obtenerComando() : String
+  + ejecutar(equipo : String) : String
+}
+interface AccesoRemoto as "AccesoRemoto" {
+  + obtenerSistema() : SistemaOperativo
+  + obtenerProtocolo() : String
+  + conectar(equipo : String) : String
+}
+interface Mantenimiento as "Mantenimiento" {
+  + obtenerSistema() : SistemaOperativo
+  + obtenerPasos() : List<String>
+}
+class DiagnosticoWindows as "DiagnosticoWindows" {
+}
+class AccesoRemotoWindows as "AccesoRemotoWindows" {
+}
+class MantenimientoWindows as "MantenimientoWindows" {
+}
+class DiagnosticoLinux as "DiagnosticoLinux" {
+}
+class AccesoRemotoLinux as "AccesoRemotoLinux" {
+}
+class MantenimientoLinux as "MantenimientoLinux" {
+}
+TecnicoSoporte -->  FabricaHerramientasSoporte : recibe
+TecnicoSoporte -->  Diagnostico
+TecnicoSoporte -->  AccesoRemoto
+TecnicoSoporte -->  Mantenimiento
+FabricaHerramientasSoporte <|.. FabricaWindows
+FabricaHerramientasSoporte <|.. FabricaLinux
+Diagnostico <|.. DiagnosticoWindows
+Diagnostico <|.. DiagnosticoLinux
+AccesoRemoto <|.. AccesoRemotoWindows
+AccesoRemoto <|.. AccesoRemotoLinux
+Mantenimiento <|.. MantenimientoWindows
+Mantenimiento <|.. MantenimientoLinux
+FabricaWindows ..>  DiagnosticoWindows : «crea»
+FabricaWindows ..>  AccesoRemotoWindows
+FabricaWindows ..>  MantenimientoWindows
+FabricaLinux ..>  DiagnosticoLinux : «crea»
+FabricaLinux ..>  AccesoRemotoLinux
+FabricaLinux ..>  MantenimientoLinux
+@enduml

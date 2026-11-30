@@ -1,0 +1,36 @@
+@startuml
+title Arquitectura del proyecto: paquetes y dependencias
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+package "mx.edu.soporte" {
+  [Principal] as Principal
+  package "casosdeuso" as casosdeuso
+  package "modelo" as modelo
+  package "patrones" {
+    package "singleton" as singleton
+    package "factorymethod" as factorymethod
+    package "abstractfactory" as abstractfactory
+    package "builder" as builder
+    package "prototype" as prototype
+  }
+}
+package "pruebas (src/test)" as pruebas
+Principal ..> casosdeuso
+casosdeuso ..> singleton
+casosdeuso ..> factorymethod
+casosdeuso ..> abstractfactory
+casosdeuso ..> builder
+casosdeuso ..> prototype
+factorymethod ..> builder
+factorymethod ..> singleton
+builder ..> singleton
+builder ..> modelo
+singleton ..> modelo
+abstractfactory ..> modelo
+pruebas ..> casosdeuso
+pruebas ..> singleton
+pruebas ..> factorymethod
+pruebas ..> abstractfactory
+pruebas ..> builder
+pruebas ..> prototype
+@enduml

@@ -1,0 +1,85 @@
+@startuml
+title Patrón Builder: construcción de solicitudes de soporte
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+class DirectorSolicitudes as "DirectorSolicitudes" {
+  - constructor : ConstructorSolicitud
+  --
+  + construirFallaDeRedUrgente(solicitante, correo, laboratorio) : SolicitudSoporte
+  + construirMantenimientoPreventivo(solicitante, correo, laboratorio, sistema) : SolicitudSoporte
+  + construirEquipoNoEnciende(solicitante, celular, laboratorio, equipo) : SolicitudSoporte
+}
+class ConstructorSolicitud as "ConstructorSolicitud" {
+  - {static} consecutivo : AtomicInteger
+  ~ solicitante, contacto, laboratorio : String
+  ~ equipo, descripcion : String
+  ~ tipo : TipoIncidencia
+  ~ prioridad : Prioridad = MEDIA
+  ~ sistemaOperativo : SistemaOperativo = WINDOWS
+  ~ canalContacto : CanalContacto = CORREO
+  ~ requiereVisita : boolean = false
+  ~ etiquetas : List<String>
+  --
+  + solicitante(String) : ConstructorSolicitud
+  + contacto(String) : ConstructorSolicitud
+  + laboratorio(String) : ConstructorSolicitud
+  + equipo(String) : ConstructorSolicitud
+  + tipo(TipoIncidencia) : ConstructorSolicitud
+  + prioridad(Prioridad) : ConstructorSolicitud
+  + descripcion(String) : ConstructorSolicitud
+  + agregarEtiqueta(String) : ConstructorSolicitud
+  + reiniciar() : ConstructorSolicitud
+  + construir() : SolicitudSoporte
+  - validar() : List<String>
+  - generarFolio() : String
+}
+class SolicitudSoporte as "SolicitudSoporte" {
+  - folio : String
+  - solicitante : String
+  - contacto : String
+  - laboratorio : String
+  - tipo : TipoIncidencia
+  - descripcion : String
+  - equipo : String
+  - prioridad : Prioridad
+  - sistemaOperativo : SistemaOperativo
+  - canalContacto : CanalContacto
+  - requiereVisita : boolean
+  - etiquetas : List<String>
+  - fechaCreacion : LocalDateTime
+  - estado : EstadoSolicitud
+  --
+  ~ SolicitudSoporte(constructor, folio)
+  + cambiarEstado(nuevoEstado : EstadoSolicitud)
+  + getFolio() : String
+  + getPrioridad() : Prioridad
+  ...
+}
+enum Prioridad as "Prioridad" {
+  BAJA
+  MEDIA
+  ALTA
+  CRITICA
+}
+enum TipoIncidencia as "TipoIncidencia" {
+  HARDWARE
+  SOFTWARE
+  RED
+  PERIFERICO
+  MANTENIMIENTO_PREVENTIVO
+}
+enum EstadoSolicitud as "EstadoSolicitud" {
+  ABIERTA
+  ASIGNADA
+  EN_PROCESO
+  RESUELTA
+  CERRADA
+}
+DirectorSolicitudes o--  ConstructorSolicitud : dirige
+ConstructorSolicitud ..>  SolicitudSoporte : «crea»
+DirectorSolicitudes ..>  SolicitudSoporte : entrega
+SolicitudSoporte -->  EstadoSolicitud
+SolicitudSoporte -->  Prioridad
+SolicitudSoporte -->  TipoIncidencia
+@enduml

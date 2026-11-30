@@ -1,0 +1,18 @@
+@startuml
+title Flujo agéntico: de la especificación a la entrega
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+start
+:Especificación (flujo-agentico/00-especificacion.md);
+:Agente Planificador\nDiseña clases, patrones y casos de uso;
+repeat
+  :Agente Programador\nEscribe o corrige el código Java;
+  :Compuerta 1: compilar (scripts/compilar.sh);
+  :Agente Probador\nEjecuta las pruebas (scripts/probar.sh);
+repeat while (¿compila y pasan todas las pruebas?) is (no) not (sí)
+:Compuerta 2: ejecutar casos de uso (scripts/ejecutar.sh);
+:Agente Documentador\nGenera UML, infografías y documentación .md;
+:Agente Revisor\nVerifica comentarios, español y estructura;
+:Entrega: repositorio Git con el proyecto;
+stop
+@enduml

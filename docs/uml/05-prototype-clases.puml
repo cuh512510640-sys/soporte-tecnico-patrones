@@ -1,0 +1,41 @@
+@startuml
+title Patrón Prototype: listas de mantenimiento clonadas
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+interface Prototipo as "Prototipo<T>" {
+  + clonar() : T
+}
+class ChecklistMantenimiento as "ChecklistMantenimiento" {
+  - nombre : String
+  - laboratorio : String
+  - responsable : String
+  - tareas : List<TareaMantenimiento>
+  --
+  + agregarTarea(tarea : TareaMantenimiento)
+  + obtenerTareas() : List<TareaMantenimiento>
+  + totalMinutosEstimados() : int
+  + porcentajeAvance() : int
+  + clonar() : ChecklistMantenimiento   «copia profunda»
+  + clonarSuperficial() : ChecklistMantenimiento   «solo didáctico»
+}
+class TareaMantenimiento as "TareaMantenimiento" {
+  - descripcion : String
+  - minutosEstimados : int
+  - completada : boolean
+  --
+  + marcarCompletada()
+  + clonar() : TareaMantenimiento
+}
+class RegistroPlantillas as "RegistroPlantillas" {
+  - plantillas : Map<String, ChecklistMantenimiento>
+  --
+  + registrar(clave : String, plantilla : ChecklistMantenimiento)
+  + crear(clave : String) : ChecklistMantenimiento
+  + obtenerClaves() : List<String>
+}
+Prototipo <|.. ChecklistMantenimiento
+Prototipo <|.. TareaMantenimiento
+ChecklistMantenimiento *--  "0..*" TareaMantenimiento : tareas
+RegistroPlantillas o--  "*" ChecklistMantenimiento : plantillas
+@enduml
